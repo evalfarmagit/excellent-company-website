@@ -3078,7 +3078,7 @@ button:active,a:active{transform:scale(.98)}
  const soundBtn=document.getElementById('excellentVideoSoundToggle'), progress=document.getElementById('excellentVideoProgress'), progressFill=document.getElementById('excellentVideoProgressFill'); if(!soundBtn||!progress)return;
  const updateSound=()=>{soundBtn.classList.toggle('is-hidden',!video.muted);soundBtn.setAttribute('aria-label',video.muted?'تشغيل الصوت':'');soundBtn.title=video.muted?'تشغيل الصوت':'';};
  const updateProgress=()=>{if(video.duration&&isFinite(video.duration)){let pct=video.currentTime/video.duration*100;progressFill.style.width=pct+'%';progress.setAttribute('aria-valuenow',Math.round(pct));}};
- const seekAt=e=>{if(!video.duration||!isFinite(video.duration))return;const r=progress.getBoundingClientRect();const target=Math.max(0,Math.min(1,(1-(e.clientX-r.left)/r.width))*video.duration);try{if(typeof video.fastSeek==='function')video.fastSeek(target);else video.currentTime=target;}catch(_){video.currentTime=target;}updateProgress();};
+ const seekAt=e=>{if(!video.duration||!isFinite(video.duration))return;const r=progress.getBoundingClientRect();const target=Math.max(0,Math.min(1,((e.clientX-r.left)/r.width))*video.duration);try{if(typeof video.fastSeek==='function')video.fastSeek(target);else video.currentTime=target;}catch(_){video.currentTime=target;}updateProgress();};
  const setPaused=()=>{wrap.classList.add('is-paused');indicator.textContent='▶'};
  const setPlaying=()=>{wrap.classList.remove('is-paused');indicator.textContent='Ⅱ'};
  const togglePlayback=()=>{if(video.paused){video.play().then(setPlaying).catch(setPaused);}else{video.pause();setPaused();}};
@@ -3087,11 +3087,11 @@ button:active,a:active{transform:scale(.98)}
  soundBtn.addEventListener('click',e=>{e.stopPropagation();video.muted=false;updateSound();if(video.paused){video.play().then(setPlaying).catch(setPaused);}});
  progress.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();seekAt(e);progress.setPointerCapture?.(e.pointerId);});
  progress.addEventListener('pointermove',e=>{if(progress.hasPointerCapture?.(e.pointerId)||e.buttons===1)seekAt(e);});
- progress.addEventListener('keydown',e=>{if(!video.duration)return;if(e.key==='ArrowLeft'||e.key==='ArrowUp'){e.preventDefault();video.currentTime=Math.min(video.duration,video.currentTime+5);}else if(e.key==='ArrowRight'||e.key==='ArrowDown'){e.preventDefault();video.currentTime=Math.max(0,video.currentTime-5);}});
+ progress.addEventListener('keydown',e=>{if(!video.duration)return;if(e.key==='ArrowRight'||e.key==='ArrowUp'){e.preventDefault();video.currentTime=Math.min(video.duration,video.currentTime+5);}else if(e.key==='ArrowLeft'||e.key==='ArrowDown'){e.preventDefault();video.currentTime=Math.max(0,video.currentTime-5);}});
  video.addEventListener('timeupdate',updateProgress);video.addEventListener('durationchange',updateProgress);video.addEventListener('loadedmetadata',updateProgress);
  video.addEventListener('play',setPlaying); video.addEventListener('pause',setPaused); video.addEventListener('ended',setPaused); video.addEventListener('volumechange',updateSound);
  document.addEventListener('click',e=>{const t=e.target.closest('[onclick*="openView"], [onclick*="closeView"], [onclick*="showView"]');if(t && !wrap.contains(t)){video.pause();setPaused();}});
- video.loop=false; video.muted=true; updateSound(); video.play().catch(setPaused);
+ video.loop=true; video.muted=true; updateSound(); video.play().catch(setPaused);
 })();
 </script>
 <style id="lightbox-cards-wider-layout-final">
@@ -3207,7 +3207,14 @@ document.addEventListener('click', async function(e){
    setTimeout(()=>{btn.classList.remove('copied');btn.textContent='⧉';},1300);
  }catch(err){alert('تعذر نسخ الرقم. يرجى نسخه يدويًا: '+number);}
 });
-</script></body>
+</script>
+<style id="excellent-logo-marquee-always-running-fix">
+/* Keep the client logos marquee moving continuously; hovering must not pause it. */
+.excellent-clients-section .excellent-logo-track-wrap:hover .excellent-logo-track,
+.excellent-clients-section .excellent-logo-track-wrap:focus-within .excellent-logo-track { animation-play-state: running !important; }
+@media (prefers-reduced-motion: reduce) { .excellent-clients-section .excellent-logo-track { animation: excellentLogosMove 68s linear infinite !important; animation-duration: 68s !important; animation-iteration-count: infinite !important; } }
+</style>
+</body>
 </html>
 <style id="excellent-hero-native-video-fit-final">
 #excellentWelcomeVideoWrap{width:min(1000px,calc(100% - 36px));height:auto!important;aspect-ratio:auto!important;max-height:none!important;margin:0 auto 32px;position:relative;overflow:hidden;border-radius:22px;background:transparent;box-shadow:0 18px 44px rgba(60,43,25,.14)}
