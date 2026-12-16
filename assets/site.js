@@ -57,6 +57,9 @@ function toggleWhy400() {
   };
   window.addEventListener('popstate',function(){
     if(excellentBackSync){excellentBackSync=false;return;}
+    /* a pop that closes the gallery / price sheet must not also close the view */
+    if(window.__excellentLayerPopping){window.__excellentLayerPopping=false;return;}
+    if(document.documentElement.classList.contains('xlb-open'))return;
     if(excellentViewStack.length)closeTopExcellentView();
   });
 })();
@@ -550,7 +553,7 @@ document.addEventListener('click', async function(e){
       document.body.style.overflow='';
       imgEl.removeAttribute('src');reset();
       if(opener&&opener.focus){try{opener.focus({preventScroll:true});}catch(e){}}
-      if(!skipHistory&&xlbPushed){xlbPushed=false;try{history.back();}catch(e){}}
+      if(!skipHistory&&xlbPushed){xlbPushed=false;window.__excellentLayerPopping=true;try{history.back();}catch(e){}}
     }
     window.addEventListener('popstate',function(){
       if(xlbPushed&&!ov.hidden){xlbPushed=false;close(true);}
@@ -676,7 +679,7 @@ document.addEventListener('click', async function(e){
       sheet.hidden=true;
       if(!ov||ov.hidden)document.documentElement.classList.remove('xlb-open');
       if(lastFocus&&lastFocus.focus){try{lastFocus.focus({preventScroll:true});}catch(e){}}
-      if(!skipHistory&&sheetPushed){sheetPushed=false;try{history.back();}catch(e){}}
+      if(!skipHistory&&sheetPushed){sheetPushed=false;window.__excellentLayerPopping=true;try{history.back();}catch(e){}}
     }
     document.addEventListener('click',function(e){
       if(e.target.closest('[data-xwa-close]')){closeSheet();return;}
