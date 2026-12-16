@@ -129,3 +129,11 @@ body,body.has-floating-whatsapp{overflow-y:visible!important;overflow-x:clip!imp
   object-position:center center!important;
   transform:none!important
 }
+
+
+/* Header v4: a bit larger logo and phone numbers, header stays thin */
+.site .header .brand-logo img{height:40px!important;max-height:40px!important}
+.site .header.is-compact .brand-logo img{height:28px!important;max-height:28px!important}
+.site .header .copy-phone-row,.site .header .copy-phone-row span{font-size:11.5px!important}
+.site .header.is-compact .copy-phone-row,.site .header.is-compact .copy-phone-row span{font-size:10.5px!important}
+.site .header .header-copy-numbers{min-width:90px!important}
