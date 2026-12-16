@@ -486,6 +486,8 @@ document.addEventListener('click', async function(e){
         closeBtn=document.getElementById('xlbClose'),
         zoomBtn=document.getElementById('xlbZoom');
     var items=[],idx=0,opener=null,scale=1,tx=0,ty=0,pointers={},pinchStart=0,pinchScale=1,dragStart=null,moved=false;
+    var xlbPushed=false;
+    [prevBtn,nextBtn,countEl].forEach(function(el){if(el){el.style.setProperty('display','none','important');}});
 
     function nameFor(im){
       var card=im.closest('.product,article,.unified-product-card,.added-product-visual,.product-visual');
@@ -525,7 +527,7 @@ document.addEventListener('click', async function(e){
     function render(){
       var it=items[idx]||{};
       imgEl.src=it.src||'';imgEl.alt=it.alt||'';
-      countEl.textContent=(idx+1)+' / '+items.length;
+      countEl.textContent='';
       nameEl.textContent=it.name||'';
       waEl.href=wa('محتاج أعرف سعر '+(it.name||'المنتج')+' من شركة Excellent');
       reset();
@@ -533,22 +535,26 @@ document.addEventListener('click', async function(e){
       prevBtn.disabled=single;nextBtn.disabled=single;
     }
     function open(im){
-      items=collect(im);
-      var src=im.getAttribute('src');
+      /* one image only: no arrows, no swipe, no counter */
+      items=[{src:im.getAttribute('src'),alt:im.getAttribute('alt')||'',name:nameFor(im)}];
       idx=0;
-      for(var i=0;i<items.length;i++){if(items[i].src===src){idx=i;break;}}
       opener=im;
       ov.hidden=false;document.documentElement.classList.add('xlb-open');
       document.body.style.overflow='hidden';
+      if(!xlbPushed){xlbPushed=true;try{history.pushState({excellentXlb:true},'',location.href);}catch(e){}}
       render();
       try{closeBtn.focus({preventScroll:true});}catch(e){}
     }
-    function close(){
+    function close(skipHistory){
       ov.hidden=true;document.documentElement.classList.remove('xlb-open');
       document.body.style.overflow='';
       imgEl.removeAttribute('src');reset();
       if(opener&&opener.focus){try{opener.focus({preventScroll:true});}catch(e){}}
+      if(!skipHistory&&xlbPushed){xlbPushed=false;try{history.back();}catch(e){}}
     }
+    window.addEventListener('popstate',function(){
+      if(xlbPushed&&!ov.hidden){xlbPushed=false;close(true);}
+    });
     function step(d){
       if(items.length<2)return;
       idx=(idx+d+items.length)%items.length;render();
@@ -643,6 +649,7 @@ document.addEventListener('click', async function(e){
   var sheet=document.getElementById('xwaSheet');
   if(sheet){
     var sub=document.getElementById('xwaSub'),go=document.getElementById('xwaGo'),lastFocus=null;
+    var sheetPushed=false;
     function ctx(el){
       var card=el.closest('.product,article,.site-flags-tier,.fabric-standard-prices,.regular-fabric-standard-prices,.pres-option-row')||el.closest('section');
       var name='';
@@ -663,11 +670,13 @@ document.addEventListener('click', async function(e){
       lastFocus=document.activeElement;
       sheet.hidden=false;document.documentElement.classList.add('xlb-open');
       try{go.focus({preventScroll:true});}catch(e){}
+      if(!sheetPushed){sheetPushed=true;try{history.pushState({excellentSheet:true},'',location.href);}catch(e){}}
     }
-    function closeSheet(){
+    function closeSheet(skipHistory){
       sheet.hidden=true;
       if(!ov||ov.hidden)document.documentElement.classList.remove('xlb-open');
       if(lastFocus&&lastFocus.focus){try{lastFocus.focus({preventScroll:true});}catch(e){}}
+      if(!skipHistory&&sheetPushed){sheetPushed=false;try{history.back();}catch(e){}}
     }
     document.addEventListener('click',function(e){
       if(e.target.closest('[data-xwa-close]')){closeSheet();return;}
@@ -678,6 +687,9 @@ document.addEventListener('click', async function(e){
       openSheet(t);
     },false);
     document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!sheet.hidden)closeSheet();});
+    window.addEventListener('popstate',function(){
+      if(sheetPushed&&!sheet.hidden){sheetPushed=false;closeSheet(true);}
+    });
   }
 
   /* ---------- sticky header: logo returns home ---------- */
