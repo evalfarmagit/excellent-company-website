@@ -70,3 +70,31 @@ html,body{overflow-x:clip}
 
 /* body must not be a scroll container, or the sticky header cannot stick */
 body,body.has-floating-whatsapp{overflow-y:visible!important;overflow-x:clip!important}
+
+/* ===== Header v3: compact single-row (2026-12-16) ===== */
+.site .header{display:flex!important;flex-wrap:nowrap!important;align-items:center!important;justify-content:space-between!important;gap:8px!important;width:calc(100% - 16px)!important;max-width:1180px!important;min-height:0!important;margin:6px auto 0!important;padding:4px 10px!important;border-radius:16px!important;position:sticky!important;top:0!important;z-index:900!important;background:rgba(255,255,255,.97)!important;border:1px solid #eee7dc!important;box-shadow:0 4px 16px rgba(80,60,40,.06)!important;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);transition:padding .18s ease,box-shadow .18s ease}
+.site .header .brand-logo{width:auto!important;height:auto!important;flex:0 0 auto!important;display:flex!important;align-items:center!important;justify-content:flex-start!important;overflow:visible!important;padding:0!important;line-height:0!important}
+.site .header .brand-logo img{display:block!important;width:auto!important;height:36px!important;max-width:100%!important;max-height:36px!important;object-fit:contain!important;object-position:left center!important;filter:none!important;transform:none!important}
+.site .header .header-actions{display:grid!important;grid-template-columns:auto auto!important;grid-template-areas:"nums wa" "nums ph"!important;align-items:center!important;justify-items:center!important;gap:2px 6px!important;flex:0 0 auto!important;min-width:0!important;direction:ltr!important}
+.site .header .header-actions>.header-whatsapp-cta{grid-area:wa!important}
+.site .header .header-actions>.header-icon.phone{grid-area:ph!important}
+.site .header .header-copy-numbers{grid-area:nums!important;display:flex!important;flex-direction:column!important;align-items:flex-start!important;gap:1px!important;margin:0 0 0 6px!important;direction:ltr!important}
+.site .header .copy-phone-row{display:flex!important;align-items:center!important;gap:3px!important;font-size:10px!important;line-height:1.3!important;font-weight:800!important;color:#6f5438!important;direction:ltr!important;white-space:nowrap!important}
+.site .header .copy-phone{width:18px!important;height:18px!important;min-width:18px!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;border:0!important;background:transparent!important;color:#a3907a!important;font-size:11px!important;padding:0!important;cursor:pointer!important;line-height:1!important}
+.site .header .header-icon.phone{width:26px!important;height:26px!important;min-width:26px!important;min-height:26px!important;flex:0 0 26px!important;border:1px solid #e8dfd2!important;background:#fff!important;box-shadow:0 2px 6px rgba(66,45,26,.06)!important}
+.site .header .header-icon.phone svg{width:14px!important;height:14px!important}
+.site .header .header-whatsapp-cta{width:26px!important;height:26px!important;min-width:26px!important;min-height:26px!important;max-width:26px!important;max-height:26px!important;flex:0 0 26px!important;padding:0!important;border-radius:50%!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;font-size:0!important;line-height:0!important;overflow:hidden!important;gap:0!important;background:#25D366!important;color:#fff!important;border:1px solid #25D366!important;box-shadow:0 2px 8px rgba(37,211,102,.22)!important}
+.site .header .header-whatsapp-cta:after{content:none!important;display:none!important}
+.site .header .header-whatsapp-cta svg{width:15px!important;height:15px!important;fill:#fff!important}
+.site .header.is-compact{padding:1px 10px!important;box-shadow:0 3px 12px rgba(80,60,40,.1)!important}
+.site .header.is-compact .brand-logo img{height:24px!important;max-height:24px!important}
+.site .header.is-compact .header-icon.phone{width:23px!important;height:23px!important;min-width:23px!important;min-height:23px!important;max-height:23px!important;flex-basis:23px!important}
+.site .header.is-compact .header-icon.phone svg{width:12px!important;height:12px!important}
+.site .header.is-compact .header-whatsapp-cta{width:23px!important;height:23px!important;min-width:23px!important;min-height:23px!important;max-width:23px!important;max-height:23px!important;flex-basis:23px!important}
+.site .header.is-compact .header-whatsapp-cta svg{width:13px!important;height:13px!important}
+@media (max-width:360px){
+.site .header{padding:5px 8px!important;gap:6px!important}
+.site .header .brand-logo img{height:30px!important;max-height:30px!important}
+.site .header .copy-phone-row{font-size:9.5px!important}
+.site .header .header-icon.phone,.site .header .header-whatsapp-cta{width:26px!important;height:26px!important;min-width:26px!important;max-width:26px!important;flex-basis:26px!important}
+}
