@@ -67,3 +67,6 @@ section[aria-label="عملاء EXCELLENT"] .excellent-client-logo{width:150px!im
 /* keep the sticky header working: no clipping ancestor */
 .site{overflow:visible!important;overflow-x:clip!important}
 html,body{overflow-x:clip}
+
+/* body must not be a scroll container, or the sticky header cannot stick */
+body,body.has-floating-whatsapp{overflow-y:visible!important;overflow-x:clip!important}
