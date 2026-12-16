@@ -238,6 +238,9 @@ document.addEventListener("keydown",e=>{
   observer.observe(document.documentElement,{subtree:true,attributes:true,attributeFilter:['class']});
   window.addEventListener('popstate',function(){
     if(suppressPop){suppressPop=false;return;}
+    /* a pop that belongs to the gallery / price sheet must not close a view too */
+    if(window.__excellentLayerPopping){window.__excellentLayerPopping=false;return;}
+    if(document.documentElement.classList.contains('xlb-open'))return;
     if(dismissTopLayer()){
       skipNextDecrease = true;
       previousSignature = signature();
