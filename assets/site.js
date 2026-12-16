@@ -542,6 +542,7 @@ document.addEventListener('click', async function(e){
     }
     function open(im){
       /* one image only: no arrows, no swipe, no counter */
+      try{if(window.clarity)window.clarity('event','product_click');}catch(e){}
       items=[{src:im.getAttribute('src'),alt:im.getAttribute('alt')||'',name:nameFor(im)}];
       idx=0;
       opener=im;
