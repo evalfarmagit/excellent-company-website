@@ -698,3 +698,18 @@ document.addEventListener('click', async function(e){
   /* ---------- keep the old lowercase handler name working ---------- */
   try{if(window.openView&&!window.openview)window.openview=window.openView;}catch(e){}
 })();
+
+/* ---------- compact sticky header on scroll (2026-12-16) ---------- */
+(function(){
+  var header=document.querySelector('.header');
+  if(!header||header.dataset.compactHooked) return;
+  header.dataset.compactHooked='1';
+  var compact=false;
+  function updateHeader(){
+    var y=window.pageYOffset||document.documentElement.scrollTop||0;
+    var next=y>60;
+    if(next!==compact){compact=next;header.classList.toggle('is-compact',next);}
+  }
+  window.addEventListener('scroll',updateHeader,{passive:true});
+  updateHeader();
+})();
