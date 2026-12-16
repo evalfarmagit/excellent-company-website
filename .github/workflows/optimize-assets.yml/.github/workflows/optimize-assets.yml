@@ -1,0 +1,41 @@
+name: Optimize assets
+
+# One-off maintenance: compress the client logos and brand logo to 600px-wide
+# WebP (quality 75, same filenames) and remove assets nothing references.
+# Safe to delete after it has run once.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  optimize:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Install webp
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq webp
+      - name: Compress logos to 600px WebP q75
+        working-directory: assets
+        run: |
+          set -euo pipefail
+          for f in image-005.webp image-006.webp image-007.webp image-008.webp image-009.webp image-010.webp image-011.webp image-012.webp image-013.webp image-014.webp image-015.webp image-016.webp image-017.webp image-018.webp image-019.webp image-020.webp image-021.webp image-022.webp image-023.webp image-024.webp image-025.webp image-026.webp image-027.webp image-028.webp image-029.webp image-030.webp image-031.webp image-032.webp image-033.webp image-034.webp image-035.webp image-036.webp image-037.webp image-038.webp image-039.webp image-040.webp image-041.webp image-042.webp image-043.webp image-044.webp image-004.webp; do
+            cwebp -quiet -q 75 -resize 600 0 "$f" -o "$f.tmp"
+            mv "$f.tmp" "$f"
+          done
+          ls -l image-004.webp image-005.webp image-044.webp
+      - name: Remove unused assets
+        run: |
+          set -euo pipefail
+          git rm -q assets/image-045.webp assets/image-046.webp assets/image-047.webp assets/image-048.webp assets/image-049.webp assets/image-050.webp assets/image-051.webp assets/image-052.webp assets/image-053.webp assets/image-054.webp assets/image-055.webp assets/image-056.webp assets/image-057.webp assets/image-058.webp assets/image-059.webp assets/image-060.webp assets/image-061.webp assets/image-062.webp assets/image-063.webp assets/image-064.webp assets/image-065.webp assets/image-066.webp assets/image-067.webp assets/image-068.webp assets/image-069.webp assets/image-070.webp assets/image-071.webp assets/image-072.webp assets/image-073.webp assets/image-074.webp assets/image-075.webp assets/image-076.webp assets/image-077.webp assets/image-078.webp assets/image-079.webp assets/image-080.webp assets/image-081.webp assets/image-082.webp assets/image-083.webp assets/image-084.webp assets/image-104.webp assets/image-106.webp assets/image-144.webp assets/image-146.webp assets/image-149.webp assets/image-151.webp assets/image-153.webp assets/image-161.webp assets/image-162.webp assets/image-173.webp
+      - name: Commit and push
+        run: |
+          set -euo pipefail
+          git config user.name "assets-maintenance"
+          git config user.email "actions@users.noreply.github.com"
+          git add -A
+          git commit -m "Compress client logos + brand logo (600px WebP q75); remove 50 unused assets"
+          git push origin HEAD:main
