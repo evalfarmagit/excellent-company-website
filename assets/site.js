@@ -41,27 +41,13 @@ function toggleWhy400() {
     el.classList.add('active');
     document.body.style.overflow='hidden';
     excellentViewStack.push(id);
-    try{history.pushState({excellentView:id,excellentViewLayer:true},'',location.href);}catch(e){}
   };
   window.closeView=function(id){
     const idx=excellentViewStack.lastIndexOf(id);
     if(idx<0){const el=document.getElementById(id);if(el)el.classList.remove('active');document.body.style.overflow=excellentViewStack.length?'hidden':'';return;}
     // Remove the requested view and any stacked views above it.
     while(excellentViewStack.length>idx)closeTopExcellentView();
-    excellentBackSync=true;
-    try{
-      if(history.state&&history.state.excellentViewLayer)history.back();
-      else excellentBackSync=false;
-    }catch(e){excellentBackSync=false;}
-    setTimeout(()=>{excellentBackSync=false;},250);
   };
-  window.addEventListener('popstate',function(){
-    if(excellentBackSync){excellentBackSync=false;return;}
-    /* a pop that closes the gallery / price sheet must not also close the view */
-    if(window.__excellentLayerPopping){window.__excellentLayerPopping=false;return;}
-    if(document.documentElement.classList.contains('xlb-open'))return;
-    if(excellentViewStack.length)closeTopExcellentView();
-  });
 })();
 function openFeatherModal(i) {
   const x=feather[i];

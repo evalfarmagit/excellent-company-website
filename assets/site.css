@@ -137,3 +137,10 @@ body,body.has-floating-whatsapp{overflow-y:visible!important;overflow-x:clip!imp
 .site .header .copy-phone-row,.site .header .copy-phone-row span{font-size:11.5px!important}
 .site .header.is-compact .copy-phone-row,.site .header.is-compact .copy-phone-row span{font-size:10.5px!important}
 .site .header .header-copy-numbers{min-width:90px!important}
+
+
+/* Sticky header must not cover content: views and anchor jumps start below it */
+html{scroll-padding-top:84px}
+.view{scroll-padding-top:84px!important;padding-top:84px!important}
+.view#lightBoxView{padding-top:0!important;scroll-padding-top:0!important}
+.view [id],section[id],article[id]{scroll-margin-top:84px}
