@@ -431,7 +431,7 @@ document.addEventListener("keydown",e=>{
  const seekAt=e=>{if(!video.duration||!isFinite(video.duration))return;const r=progress.getBoundingClientRect();const target=Math.max(0,Math.min(1,((e.clientX-r.left)/r.width))*video.duration);try{if(typeof video.fastSeek==='function')video.fastSeek(target);else video.currentTime=target;}catch(_){video.currentTime=target;}updateProgress();};
  const setPaused=()=>{wrap.classList.add('is-paused');indicator.textContent='▶'};
  const setPlaying=()=>{wrap.classList.remove('is-paused');indicator.textContent='Ⅱ'};
- const togglePlayback=()=>{if(video.paused){video.play().then(setPlaying).catch(setPaused);}else{video.pause();setPaused();}};
+ const togglePlayback=()=>{if(video.paused){if(video.ended||(isFinite(video.duration)&&video.currentTime>=video.duration-0.15)){try{video.currentTime=0;}catch(_){}}video.play().then(setPlaying).catch(setPaused);}else{video.pause();setPaused();}};
  wrap.addEventListener('click',e=>{if(e.target.closest('#excellentVideoSoundToggle')||e.target.closest('#excellentVideoProgress'))return;togglePlayback();});
  wrap.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();togglePlayback();}});
  soundBtn.addEventListener('click',e=>{e.stopPropagation();video.muted=false;updateSound();if(video.paused){video.play().then(setPlaying).catch(setPaused);}});
@@ -441,7 +441,14 @@ document.addEventListener("keydown",e=>{
  video.addEventListener('timeupdate',updateProgress);video.addEventListener('durationchange',updateProgress);video.addEventListener('loadedmetadata',updateProgress);
  video.addEventListener('play',setPlaying); video.addEventListener('pause',setPaused); video.addEventListener('ended',setPaused); video.addEventListener('volumechange',updateSound);
  document.addEventListener('click',e=>{const t=e.target.closest('[onclick*="openView"], [onclick*="closeView"], [onclick*="showView"]');if(t && !wrap.contains(t)){video.pause();setPaused();}});
- video.loop=true; video.muted=true; updateSound(); video.play().catch(setPaused);
+ video.loop=false; video.muted=true; updateSound(); video.play().catch(setPaused);
+ /* no loop: hold the last frame when it finishes */
+ video.addEventListener('ended',()=>{try{video.pause();}catch(_){}setPaused();});
+ /* pause when the video leaves the viewport */
+ if('IntersectionObserver' in window){try{new IntersectionObserver(es=>{es.forEach(en=>{if(!en.isIntersecting&&!video.paused){video.pause();setPaused();}});},{threshold:0.2}).observe(wrap);}catch(_){}}
+ /* pause on the first real scroll */
+ let __scrolled=false;
+ window.addEventListener('scroll',()=>{const y=window.scrollY||document.documentElement.scrollTop||0;if(!__scrolled&&y>40){__scrolled=true;if(!video.paused){video.pause();setPaused();}}},{passive:true});
 })();
 document.addEventListener('click', async function(e){
  const btn=e.target.closest('[data-copy-phone]');
