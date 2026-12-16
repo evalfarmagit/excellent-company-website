@@ -98,3 +98,34 @@ body,body.has-floating-whatsapp{overflow-y:visible!important;overflow-x:clip!imp
 .site .header .copy-phone-row{font-size:9.5px!important}
 .site .header .header-icon.phone,.site .header .header-whatsapp-cta{width:26px!important;height:26px!important;min-width:26px!important;max-width:26px!important;flex-basis:26px!important}
 }
+
+/* ===== v3: product image sizing (2026-12-16) =====
+   .feather-tier-image had no CSS rule, so the img rendered at its width/height
+   attributes (507x900) and overflowed the card. Constrain it like the other
+   product photos. */
+.site .feather-tier-image{
+  display:block!important;
+  width:100%!important;
+  height:auto!important;
+  max-height:240px!important;
+  object-fit:contain!important;
+  object-position:center center!important;
+  border-radius:12px!important;
+  margin:0 auto 10px!important;
+  background:transparent!important;
+  transform:none!important
+}
+@media (max-width:420px){
+  .site .feather-tier-image{max-height:210px!important}
+}
+/* safety net: product photos fit their box instead of stretching */
+.site .product img,
+.site .unified-product-card img,
+.site .feather-card img,
+.site .feather-card-featured img,
+.site .spare-image-wrap img,
+.site .featured-product-layout img{
+  object-fit:contain!important;
+  object-position:center center!important;
+  transform:none!important
+}
