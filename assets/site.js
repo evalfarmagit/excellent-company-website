@@ -742,6 +742,7 @@ document.addEventListener('click', async function(e){
 .site-flags-price-options>div>.excellent-quick-wa{position:absolute;left:8px;top:50%;transform:translateY(-50%);flex:0 0 34px;width:34px;height:34px;min-width:34px;min-height:34px;border-radius:9px}
 .site-flags-quick-actions{margin-top:12px}
 @media(max-width:340px){.feather-card-quick-actions{gap:8px}.feather-card-quick-actions>.excellent-quick-wa{min-width:42px}}
+@media(max-width:560px){#rectangularView .excellent-quick-actions{flex-direction:column;align-items:flex-start;gap:6px}#rectangularView .excellent-quick-actions>.details{flex:0 0 auto;width:100%}}
 `;
   document.head.appendChild(style);
 })();
