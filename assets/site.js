@@ -718,3 +718,168 @@ document.addEventListener('click', async function(e){
   window.addEventListener('scroll',updateHeader,{passive:true});
   updateHeader();
 })();
+
+/* Keep the new button styling scoped to the added WhatsApp shortcuts. */
+(function addExcellentQuickWhatsAppStyles() {
+  const style = document.createElement("style");
+  style.textContent = `
+.excellent-quick-actions{display:flex;align-items:center;gap:8px;width:100%;margin-top:8px;box-sizing:border-box}
+.excellent-quick-actions>.details,.excellent-quick-actions>.price-wa-link{flex:1 1 auto;min-width:0;width:auto;margin-top:0;margin-bottom:0;box-sizing:border-box;white-space:normal}
+.excellent-quick-wa{display:inline-flex;align-items:center;justify-content:center;flex:0 0 38px;width:38px;height:38px;min-width:38px;min-height:38px;box-sizing:border-box;padding:0;border:1px solid #1da851;border-radius:10px;background:#25D366;color:#fff;text-decoration:none;line-height:1;-webkit-tap-highlight-color:transparent}
+.excellent-quick-wa svg{display:block;width:20px;height:20px}
+.excellent-quick-wa:hover{filter:brightness(.96)}
+.excellent-quick-wa:active{transform:scale(.97)}
+.excellent-quick-wa:focus-visible{outline:3px solid #2868b2;outline-offset:2px}
+.feather-card-quick-actions{gap:8px;margin-top:0}
+.feather-card-quick-actions>.details{flex:0 0 calc(75% - 6px);width:auto;min-width:0;margin:0;box-sizing:border-box;white-space:normal}
+.feather-card-quick-actions>.excellent-quick-wa{flex:0 0 calc(25% - 2px);width:auto;min-width:44px;height:44px;min-height:44px;border-radius:10px}
+.pres-option-row>.excellent-quick-wa,.fabric-price-row>.excellent-quick-wa{flex:0 0 34px;width:34px;height:34px;min-width:34px;min-height:34px;border-radius:9px}
+#presidentialView .pres-option-row>span:first-of-type{flex:1 1 auto;min-width:0}
+#presidentialView .pres-option-row>.price-wa-link{flex:1 1 auto;min-width:0;white-space:normal;text-align:center;justify-content:center}
+.fabric-price-row>span{flex:1 1 auto;min-width:0}
+.fabric-price-row>b{flex:0 0 auto}
+.site-flags-price-options>div{position:relative;padding-left:50px}
+.site-flags-price-options>div>.excellent-quick-wa{position:absolute;left:8px;top:50%;transform:translateY(-50%);flex:0 0 34px;width:34px;height:34px;min-width:34px;min-height:34px;border-radius:9px}
+.site-flags-quick-actions{margin-top:12px}
+@media(max-width:340px){.feather-card-quick-actions{gap:8px}.feather-card-quick-actions>.excellent-quick-wa{min-width:42px}}
+`;
+  document.head.appendChild(style);
+})();
+/* Small, product-specific WhatsApp shortcuts for the product cards. */
+(function addExcellentProductWhatsAppShortcuts() {
+  const phone = "201102829065";
+  const icon = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2.5a9.5 9.5 0 0 0-8 14.6L3 21l4.1-1.1A9.5 9.5 0 1 0 12 2.5Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M8.1 7.4c-.5 0-.9.7-.9 1.2 0 2.5 3.6 6.2 6.1 7 .7.2 1.1-.3 1.4-.9l.3-.9-2.3-1.1-1.1 1c-1.1-.6-1.9-1.4-2.5-2.5l.8-1.2-1.1-2.1-.7-.5Z" fill="currentColor"/></svg>';
+  const waUrl = message => "https://wa.me/" + phone + "?text=" + encodeURIComponent(message);
+  const clean = value => (value || "").replace(/\s+/g, " ").trim();
+
+  function itemName(element) {
+    const card = element.closest(".product, article, .site-flags-tier, .feather-card");
+    const heading = card && card.querySelector("h3");
+    return clean(heading && heading.textContent) || "المنتج";
+  }
+
+  function makeLink(name, message, extraClass) {
+    const link = document.createElement("a");
+    link.className = "excellent-quick-wa" + (extraClass ? " " + extraClass : "");
+    link.href = waUrl(message);
+    link.target = "_blank";
+    link.rel = "noopener";
+    link.setAttribute("aria-label", "اسأل عن " + name + " على واتساب");
+    link.title = "واتساب: " + name;
+    link.innerHTML = icon;
+    return link;
+  }
+
+  function directPriceMessage(element) {
+    const card = element.closest(".product, article, .site-flags-tier, .fabric-standard-prices, .regular-fabric-standard-prices, .pres-option-row") || element.closest("section");
+    const headingScope = element.closest(".product, article, .site-flags-tier");
+    const heading = headingScope && headingScope.querySelector("h3");
+    const name = clean(heading && heading.textContent);
+    const row = element.closest(".pres-option-row, .fabric-price-row");
+    let option = "";
+    if (row) {
+      const label = row.querySelector("span, small");
+      if (label) option = clean(label.textContent);
+    }
+    const priceGroup = element.closest(".fabric-standard-prices, .regular-fabric-standard-prices");
+    if (priceGroup) {
+      const groupHeading = priceGroup.querySelector(".fabric-price-heading, div");
+      if (groupHeading) option = (option ? option + " · " : "") + clean(groupHeading.textContent);
+    }
+    const detail = [name, option].filter(Boolean).join(" — ");
+    return "محتاج أعرف سعر " + (detail || "منتجات شركة Excellent");
+  }
+
+  function addRowLink(row, name, message) {
+    if (Array.from(row.children).some(child => child.classList && child.classList.contains("excellent-quick-wa"))) return;
+    row.appendChild(makeLink(name, message));
+  }
+
+  function addButtonBeside(button, name, message, rowClass) {
+    if (!button || button.dataset.excellentQuickWaAdded === "1") return;
+    const parent = button.parentNode;
+    if (!parent) return;
+    const actions = document.createElement("div");
+    actions.className = rowClass || "excellent-quick-actions";
+    parent.insertBefore(actions, button);
+    actions.appendChild(button);
+    actions.appendChild(makeLink(name, message));
+    button.dataset.excellentQuickWaAdded = "1";
+  }
+
+  function addCardLink(card, name, message) {
+    if (card.dataset.excellentQuickWaReady === "1") return;
+    const host = card.querySelector(".product-info, .product-body") || card;
+    const actions = document.createElement("div");
+    actions.className = "excellent-quick-actions";
+    actions.appendChild(makeLink(name, message));
+    host.appendChild(actions);
+    card.dataset.excellentQuickWaReady = "1";
+  }
+
+  /* Keep the seven feather-tier buttons in the requested 75/25 row. */
+  document.querySelectorAll("#featherView .feather-card").forEach((card, index) => {
+    const detailButton = card.querySelector("button.details");
+    const tier = feather[index];
+    if (!detailButton || !tier) return;
+    const name = tier.name;
+    addButtonBeside(
+      detailButton,
+      name,
+      "محتاج تفاصيل اكتر عن " + name + " من شركة Excellent — " + tier.price,
+      "excellent-quick-actions feather-card-quick-actions"
+    );
+  });
+
+  /* Reuse the existing price-sheet wording for each selectable option. */
+  document.querySelectorAll(".pres-option-row, .fabric-price-row").forEach(row => {
+    const name = itemName(row);
+    addRowLink(row, name, directPriceMessage(row));
+  });
+  document.querySelectorAll(".site-flags-price-options > div").forEach(option => {
+    const name = itemName(option);
+    addRowLink(option, name, directPriceMessage(option));
+  });
+
+  /* Standalone price triggers use the same message as the current price sheet. */
+  document.querySelectorAll("[data-wa-price]").forEach(trigger => {
+    if (trigger.closest(".pres-option-row, .fabric-price-row")) return;
+    const name = itemName(trigger);
+    addButtonBeside(trigger, name, directPriceMessage(trigger));
+  });
+
+  /* Product cards with an existing details flow keep that flow's exact wording. */
+  document.querySelectorAll(".product").forEach(card => {
+    const name = itemName(card);
+    const detailButton = card.querySelector("button.details");
+    if (detailButton && detailButton.dataset.excellentQuickWaAdded !== "1") {
+      const existingAction = detailButton.getAttribute("onclick") || "";
+      const message = existingAction.indexOf("openRectProduct") >= 0
+        ? "محتاج تفاصيل اكتر عن " + name + " من شركة Excellent"
+        : "اريد تفاصيل " + name;
+      addButtonBeside(detailButton, name, message);
+      return;
+    }
+    const hasOptionLinks = card.querySelector(".pres-option-row .excellent-quick-wa, .fabric-price-row .excellent-quick-wa");
+    const hasPriceTrigger = card.querySelector("[data-wa-price]");
+    if (hasOptionLinks || hasPriceTrigger) return;
+    addCardLink(card, name, "اريد تفاصيل " + name);
+  });
+
+  /* Flag-site tiers without size options still get their own WhatsApp shortcut. */
+  document.querySelectorAll(".site-flags-tier").forEach(tier => {
+    if (tier.querySelector(".site-flags-price-options > div")) return;
+    const name = itemName(tier);
+    if (tier.querySelector(".excellent-quick-wa")) return;
+    const actions = document.createElement("div");
+    actions.className = "excellent-quick-actions site-flags-quick-actions";
+    actions.appendChild(makeLink(name, "محتاج أعرف سعر " + name));
+    tier.appendChild(actions);
+  });
+
+  /* Direct shortcut clicks must not be intercepted by the existing card/price-sheet handlers. */
+  document.addEventListener("click", event => {
+    const target = event.target;
+    if (target && target.closest && target.closest(".excellent-quick-wa")) event.stopPropagation();
+  }, true);
+})();
