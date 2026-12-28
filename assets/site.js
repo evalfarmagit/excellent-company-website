@@ -383,7 +383,7 @@ document.addEventListener("keydown",e=>{
     link.className='header-icon whatsapp header-whatsapp-cta';
     link.href='https://wa.me/201102829065?text='+encodeURIComponent('أهلاً، محتاج أتواصل مع المبيعات للاستفسار وتنفيذ أوردر');
     link.target='_blank'; link.rel='noopener'; link.setAttribute('aria-label','تواصل معنا واتساب');
-    link.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="12" fill="#25D366"/><path fill="#FFFFFF" d="M19.05 4.94A9.91 9.91 0 0 0 3.3 16.88L2 22l5.24-1.37a9.92 9.92 0 0 0 4.75 1.21h.01a9.92 9.92 0 0 0 7.05-16.9ZM12 20.15h-.01a8.2 8.2 0 0 1-4.18-1.14l-.3-.18-3.11.81.83-3.03-.2-.31A8.18 8.18 0 1 1 12 20.15Zm4.49-6.13c-.25-.13-1.47-.73-1.7-.81-.23-.08-.39-.13-.55.13-.16.25-.63.81-.77.98-.14.17-.28.19-.53.06-.25-.13-1.05-.39-2-1.24-.74-.66-1.24-1.47-1.39-1.72-.14-.25-.02-.39.11-.51.11-.11.25-.28.37-.42.13-.14.17-.25.25-.42.08-.17.04-.31-.02-.44-.06-.13-.55-1.33-.75-1.82-.2-.48-.4-.42-.55-.43h-.47c-.17 0-.44.06-.67.31-.23.25-.88.86-.88 2.09s.9 2.42 1.03 2.59c.13.17 1.77 2.7 4.29 3.79.6.26 1.07.41 1.44.52.61.19 1.16.16 1.6.1.49-.07 1.47-.6 1.68-1.18.21-.58.21-1.08.15-1.18-.06-.1-.23-.16-.48-.29Z"/></svg>';
+    link.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="12" fill="#128C7E"/><path fill="#FFFFFF" d="M19.05 4.94A9.91 9.91 0 0 0 3.3 16.88L2 22l5.24-1.37a9.92 9.92 0 0 0 4.75 1.21h.01a9.92 9.92 0 0 0 7.05-16.9ZM12 20.15h-.01a8.2 8.2 0 0 1-4.18-1.14l-.3-.18-3.11.81.83-3.03-.2-.31A8.18 8.18 0 1 1 12 20.15Zm4.49-6.13c-.25-.13-1.47-.73-1.7-.81-.23-.08-.39-.13-.55.13-.16.25-.63.81-.77.98-.14.17-.28.19-.53.06-.25-.13-1.05-.39-2-1.24-.74-.66-1.24-1.47-1.39-1.72-.14-.25-.02-.39.11-.51.11-.11.25-.28.37-.42.13-.14.17-.25.25-.42.08-.17.04-.31-.02-.44-.06-.13-.55-1.33-.75-1.82-.2-.48-.4-.42-.55-.43h-.47c-.17 0-.44.06-.67.31-.23.25-.88.86-.88 2.09s.9 2.42 1.03 2.59c.13.17 1.77 2.7 4.29 3.79.6.26 1.07.41 1.44.52.61.19 1.16.16 1.6.1.49-.07 1.47-.6 1.68-1.18.21-.58.21-1.08.15-1.18-.06-.1-.23-.16-.48-.29Z"/></svg>';
     header.appendChild(link);
   });
   // Global WhatsApp button remains visible in all views and uses the current section context.
@@ -744,7 +744,7 @@ document.addEventListener('click', async function(e){
   style.textContent = `
 .excellent-quick-actions{display:flex;align-items:center;gap:8px;width:100%;margin-top:8px;box-sizing:border-box}
 .excellent-quick-actions>.details,.excellent-quick-actions>.price-wa-link{flex:1 1 auto;min-width:0;width:auto;margin-top:0;margin-bottom:0;box-sizing:border-box;white-space:normal}
-.excellent-quick-wa{display:inline-flex;align-items:center;justify-content:center;flex:0 0 38px;width:38px;height:38px;min-width:38px;min-height:38px;box-sizing:border-box;padding:0;border:1px solid #1da851;border-radius:10px;background:#25D366;color:#fff;text-decoration:none;line-height:1;-webkit-tap-highlight-color:transparent}
+.excellent-quick-wa{display:inline-flex;align-items:center;justify-content:center;flex:0 0 38px;width:38px;height:38px;min-width:38px;min-height:38px;box-sizing:border-box;padding:0;border:1px solid #1da851;border-radius:10px;background:#128C7E;color:#fff;text-decoration:none;line-height:1;-webkit-tap-highlight-color:transparent}
 .excellent-quick-wa svg{display:block;width:20px;height:20px}
 .excellent-quick-wa:hover{filter:brightness(.96)}
 .excellent-quick-wa:active{transform:scale(.97)}
@@ -896,6 +896,116 @@ document.addEventListener('click', async function(e){
     actions.appendChild(makeLink(name, "محتاج تفاصيل عن " + name));
     tier.appendChild(actions);
   });
+
+  /* Card action styles ship with the script so a single file carries the whole system. */
+  (function addCardActionStyles() {
+    if (document.getElementById("ex-card-actions-css")) return;
+    const style = document.createElement("style");
+    style.id = "ex-card-actions-css";
+    style.textContent = "\n/* one primary WhatsApp action per card \u2014 approved 2026-12-28 */\n.ex-primary{display:flex!important;align-items:center;justify-content:center;gap:8px;width:100%!important;min-height:46px!important;height:46px!important;border-radius:12px!important;background:#128C7E!important;color:#fff!important;font-weight:800!important;font-size:13px!important;line-height:1.1!important;text-align:center;text-decoration:none!important;border:1px solid #0e6f64!important;box-shadow:0 6px 14px rgba(18,140,126,.20),inset 0 1px 0 rgba(255,255,255,.22)!important;letter-spacing:0!important;padding:0 12px!important;box-sizing:border-box!important;white-space:nowrap;margin:0!important;cursor:pointer}\n.ex-primary svg{width:16px;height:16px;flex:0 0 16px;opacity:.95}\n.ex-primary:hover{filter:brightness(1.05)}\n.ex-primary:active{transform:scale(.99)}\n.ex-secondary{display:flex!important;align-items:center;justify-content:center;gap:8px;width:100%!important;min-height:46px!important;height:46px!important;border-radius:12px!important;background:linear-gradient(180deg,#6d4c2c,#4e3520)!important;color:#fff!important;font-weight:800!important;font-size:13px!important;line-height:1.1!important;text-align:center;text-decoration:none!important;border:1px solid #432d1b!important;box-shadow:0 6px 14px rgba(74,48,29,.16),inset 0 1px 0 rgba(255,255,255,.16)!important;letter-spacing:0!important;padding:0 12px!important;box-sizing:border-box!important;margin:0!important;cursor:pointer}\n.ex-secondary:before,.ex-secondary:after{display:none!important}\n.ex-card-actions{display:flex!important;flex-direction:column!important;gap:8px!important;width:100%!important;margin-top:14px!important;box-sizing:border-box}\n.ex-card-actions>*{margin:0!important;width:100%!important;max-width:100%!important;flex:0 0 auto!important;box-sizing:border-box!important}\n/* option rows: plain text rows with a hairline divider, not grey boxes */\n.pres-option-row{display:flex!important;align-items:center;justify-content:space-between;gap:10px;background:none!important;border:0!important;box-shadow:none!important;border-radius:0!important;padding:9px 0!important;margin:0!important;min-height:0!important;border-bottom:1px solid rgba(107,84,56,.16)!important}\n.pres-option-row:first-child{border-top:1px solid rgba(107,84,56,.16)!important}\n.pres-option-row:last-child{border-bottom:0!important}\n.pres-option-row>span{flex:1 1 auto;min-width:0;font-weight:600;opacity:.9}\n.pres-option-row>b,.pres-option-row>strong{flex:0 0 auto;white-space:nowrap;font-weight:800}\n/* retired shortcuts: never render */\n.excellent-quick-wa,.price-wa-link{display:none!important}\n.site-flags-price-options>div{padding-left:0!important}\n\n/* floating WhatsApp clearance \u2014 derived from the button's own size + safe-area inset */\n:root{--ex-fab-h:54px;--ex-fab-inset:18px;--ex-fab-clear:calc(var(--ex-fab-h) + var(--ex-fab-inset) + 30px + env(safe-area-inset-bottom,0px))}\n.view-content{padding-bottom:var(--ex-fab-clear)!important}\nbody.has-floating-whatsapp{padding-bottom:var(--ex-fab-clear)!important}\n.modal-card{padding-bottom:calc(var(--ex-fab-h) + 30px + env(safe-area-inset-bottom,0px))!important}\nfooter{padding-bottom:calc(22px + var(--ex-fab-h) + env(safe-area-inset-bottom,0px))!important}\n@media(max-width:700px){.header-icon{width:34px!important;height:34px!important;flex:0 0 34px!important}.header-icon svg{width:15px!important;height:15px!important}}\n/* section intro reads as text, not as a pressable card */\n.site-flags-choice-intro{background:none!important;border:0!important;box-shadow:none!important;border-radius:0!important;padding:0 0 4px!important;max-width:none!important;overflow:visible!important;cursor:auto!important}\n.site-flags-choice-intro:before,.site-flags-choice-intro:after{display:none!important}\n.site-flags-choice-intro .site-flags-eyebrow{display:block;padding:0!important;border:0!important;background:none!important;border-radius:0!important;color:#8b6744!important;font-size:12px!important;font-weight:800;letter-spacing:.06em}\n/* the two real choices look pressable */\n.site-flags-choice-grid{align-items:stretch}\n.site-flags-choice-card{height:100%!important;border:1px solid rgba(107,84,56,.32)!important;background:#fffdf8!important;border-radius:18px!important;box-shadow:0 10px 24px rgba(74,48,29,.07)!important;transition:transform .12s ease,box-shadow .18s ease,border-color .18s ease!important}\n.site-flags-choice-card:hover{border-color:rgba(107,84,56,.55)!important;box-shadow:0 14px 28px rgba(74,48,29,.12)!important;transform:translateY(-2px)}\n.site-flags-choice-card:active{transform:scale(.985)!important;transition-duration:120ms!important}\n.site-flags-choice-link{display:inline-flex!important;align-items:center!important;gap:8px!important;color:#6d4c2c!important;font-weight:800!important}\n.ex-chev{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;background:#6d4c2c;color:#fff;font-size:13px;line-height:1;flex:0 0 26px;animation:exChevNudge 4s ease-in-out infinite}\n@keyframes exChevNudge{0%,82%,100%{transform:translateX(0)}90%{transform:translateX(-4px)}}\n@media(prefers-reduced-motion:reduce){.ex-chev{animation:none!important}.site-flags-choice-card{transition:none!important}}\n\n@media(max-width:700px){.view-header .header-icon{width:32px!important;height:32px!important;flex:0 0 32px!important}.view-header .header-icon svg{width:15px!important;height:15px!important}}\n";
+    document.head.appendChild(style);
+  })();
+
+  /* One primary WhatsApp action per card. Replaces the retired per-row shortcuts. */
+  (function buildCardActions() {
+    const fillIcon = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.5 15.2L2 22l4.9-1.4A10 10 0 1 0 12 2Zm0 2a8 8 0 0 1 0 16 8 8 0 0 1-4.1-1.1l-.3-.2-2.6.7.7-2.5-.2-.3A8 8 0 0 1 12 4Zm-2.6 4.2c-.2 0-.5.1-.7.4-.3.3-.9.9-.9 2s.8 2.3 1 2.5c.1.2 1.6 2.6 4 3.5 1.9.7 2.3.6 2.7.5.5 0 1.4-.5 1.6-1.1.2-.6.2-1 .1-1.1-.1-.1-.2-.2-.5-.3l-1.7-.8c-.2-.1-.4-.1-.6.1l-.7.9c-.1.2-.3.2-.5.1-.3-.1-1.1-.4-2-1.2-.7-.6-1.1-1.3-1.2-1.5-.1-.2 0-.3.1-.4l.4-.5c.1-.2.1-.3.2-.5 0-.1 0-.3-.1-.4l-.7-1.7c-.2-.4-.3-.4-.5-.4h-.4Z"/></svg>';
+    const priceNote = /يحدد السعر|السعر عبر الواتساب|السعر يحدد/;
+    const cardName = card => {
+      const heading = card.querySelector("h3");
+      return clean(heading && heading.textContent) || "منتجات شركة Excellent";
+    };
+    /* Single source of truth for the WhatsApp button label: a visible price means "talk to us",
+       no price means "ask for the price". Every renderer must call this. */
+    const priceRe = /\d[\d,\.]*\s*ج/;
+    const priceLabel = card => (priceRe.test(card.textContent || "") ? "تواصل واتساب" : "السعر عبر الواتساب");
+
+    document.querySelectorAll(".excellent-quick-wa, .price-wa-link").forEach(el => el.remove());
+
+    document.querySelectorAll(".product, .feather-card, .site-flags-tier").forEach(card => {
+      try {
+        card.querySelectorAll(".ex-card-actions").forEach(el => el.remove());
+        const name = cardName(card);
+        const label = priceLabel(card);
+        const priced = label === "تواصل واتساب";
+        if (!priced) {
+          card.querySelectorAll("strong, b").forEach(el => {
+            if (priceNote.test(clean(el.textContent))) el.remove();
+          });
+        }
+        /* a row that only repeats the card title adds nothing — drop it */
+        card.querySelectorAll(".pres-option-row, .fabric-price-row, .site-flags-price-options > div").forEach(row => {
+          const label2 = row.querySelector("span, small");
+          if (!label2) return;
+          const labelText = clean(label2.textContent);
+          if (labelText !== name) return;
+          const rest = clean(clean(row.textContent).split(labelText).join(" "));
+          if (/\d/.test(rest)) return;
+          row.remove();
+        });
+        const details = card.querySelector("button.details, a.details, .details");
+        const wrap = document.createElement("div");
+        wrap.className = "ex-card-actions";
+        const primary = document.createElement("a");
+        primary.className = "ex-primary";
+        primary.href = waUrl("محتاج تفاصيل عن " + name);
+        primary.target = "_blank";
+        primary.rel = "noopener";
+        primary.setAttribute("aria-label", (priced ? "تواصل واتساب بخصوص " : "اسأل عن سعر ") + name);
+        primary.innerHTML = fillIcon + "<span>" + label + "</span>";
+        wrap.appendChild(primary);
+        if (details) {
+          details.classList.add("ex-secondary");
+          wrap.appendChild(details);
+        }
+        const host = card.querySelector(".product-info, .unified-product-info, .product-body") || card;
+        host.appendChild(wrap);
+      } catch (error) {
+        /* a single card must never break the page */
+      }
+    });
+
+    /* Drop the empty wrappers the retired shortcuts left behind. */
+    document.querySelectorAll(".excellent-quick-actions, .feather-card-quick-actions, .site-flags-quick-actions").forEach(el => {
+      if (el.querySelector("a, button, .details")) return;
+      while (el.firstChild) el.parentNode.insertBefore(el.firstChild, el);
+      el.remove();
+    });
+
+    /* The price sheet's send button follows the same rule as the card it was opened from. */
+    document.addEventListener("click", event => {
+      const target = event.target;
+      if (!target || !target.closest) return;
+      const trigger = target.closest("[data-wa-price],.pres-option-row,.fabric-price-row,.site-flags-price-options>div");
+      if (!trigger) return;
+      const go = document.getElementById("xwaGo");
+      const card = trigger.closest(".product, article, .site-flags-tier, .feather-card");
+      if (!go || !card) return;
+      const text = " " + priceLabel(card) + " ";
+      const last = go.lastChild;
+      if (last && last.nodeType === 3) last.nodeValue = text;
+      else go.appendChild(document.createTextNode(text));
+    });
+
+    /* The new primary is a real link: keep it out of the card and price-sheet handlers. */
+    document.addEventListener("click", event => {
+      const target = event.target;
+      if (target && target.closest && target.closest(".ex-primary")) event.stopPropagation();
+    }, true);
+
+    /* Section choice cards: put the arrow inside a circle so it reads as a control. */
+    document.querySelectorAll(".site-flags-choice-link").forEach(link => {
+      if (link.querySelector(".ex-chev")) return;
+      const raw = clean(link.textContent);
+      const arrows = raw.match(/[←→‹›»«]/g);
+      const text = raw.replace(/[←→‹›»«]/g, "").trim();
+      const chev = document.createElement("span");
+      chev.className = "ex-chev";
+      chev.setAttribute("aria-hidden", "true");
+      chev.textContent = (arrows && arrows[arrows.length - 1]) || "←";
+      link.textContent = text + " ";
+      link.appendChild(chev);
+    });
+  })();
 
   /* Direct shortcut clicks must not be intercepted by the existing card/price-sheet handlers. */
   document.addEventListener("click", event => {
