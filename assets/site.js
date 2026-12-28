@@ -540,7 +540,7 @@ document.addEventListener('click', async function(e){
       imgEl.src=it.src||'';imgEl.alt=it.alt||'';
       countEl.textContent='';
       nameEl.textContent=it.name||'';
-      waEl.href=wa('محتاج أعرف سعر '+(it.name||'المنتج')+' من شركة Excellent');
+      waEl.href=wa('محتاج تفاصيل عن '+(it.name||'المنتج')+' من شركة Excellent');
       reset();
       var single=items.length<2;
       prevBtn.disabled=single;nextBtn.disabled=single;
@@ -678,7 +678,7 @@ document.addEventListener('click', async function(e){
       var c=ctx(el);
       var detail=[c.name,c.opt].filter(Boolean).join(' — ');
       sub.textContent=detail||'ابعتلنا على واتساب وفريقنا يحددلك السعر.';
-      go.href=wa('محتاج أعرف سعر '+(detail||'منتجات شركة Excellent'));
+      go.href=wa('محتاج تفاصيل عن '+(detail||'منتجات شركة Excellent'));
       lastFocus=document.activeElement;
       sheet.hidden=false;document.documentElement.classList.add('xlb-open');
       try{go.focus({preventScroll:true});}catch(e){}
@@ -807,7 +807,7 @@ document.addEventListener('click', async function(e){
       if (groupHeading) option = (option ? option + " · " : "") + clean(groupHeading.textContent);
     }
     const detail = [name, option].filter(Boolean).join(" — ");
-    return "محتاج أعرف سعر " + (detail || "منتجات شركة Excellent");
+    return "محتاج تفاصيل عن " + (detail || "منتجات شركة Excellent");
   }
 
   function addRowLink(row, name, message) {
@@ -893,7 +893,7 @@ document.addEventListener('click', async function(e){
     if (tier.querySelector(".excellent-quick-wa")) return;
     const actions = document.createElement("div");
     actions.className = "excellent-quick-actions site-flags-quick-actions";
-    actions.appendChild(makeLink(name, "محتاج أعرف سعر " + name));
+    actions.appendChild(makeLink(name, "محتاج تفاصيل عن " + name));
     tier.appendChild(actions);
   });
 
