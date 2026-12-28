@@ -465,6 +465,25 @@ document.addEventListener('click', async function(e){
     if(a) track();
   },true);
 
+  /* Funnel steps before the WhatsApp tap: category opened, product opened.
+     Without these Clarity only sees the WhatsApp click, so the drop-off above it is invisible. */
+  function funnelEvent(name,label){
+    try{ if(!window.clarity) return; if(label) window.clarity('set',name,label); window.clarity('event',name); }catch(e){}
+  }
+  document.addEventListener('click',function(e){
+    var cat=e.target.closest('.category,[onclick*="openView"]');
+    if(cat){
+      var h=cat.querySelector('h3,b,strong');
+      funnelEvent('category_click',(h||cat).textContent.replace(/\s+/g,' ').trim().slice(0,40));
+      return;
+    }
+    var prod=e.target.closest('.product,.feather-card,.site-flags-tier');
+    if(prod && e.target.closest('button,img,.product-info,.unified-product-info')){
+      var ph=prod.querySelector('h3');
+      funnelEvent('product_open',ph?ph.textContent.replace(/\s+/g,' ').trim().slice(0,40):'');
+    }
+  },true);
+
   /* ---------- product image gallery ---------- */
   var ov=document.getElementById('xlbOverlay');
   if(ov){
